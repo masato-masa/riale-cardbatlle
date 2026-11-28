@@ -420,9 +420,11 @@ export function Home({ deck, onStart, onDeck }: { deck: CardId[]; onStart: (leve
           </button>
           <span className="ts-name">
             <b>{name}</b>
-            <small>
-              {record.win} 勝 {record.lose} 敗{record.streak >= 2 ? ` ・ ${record.streak} 連勝中` : ''}
-            </small>
+            {record.win + record.lose > 0 ? (
+              <small>
+                {record.win} 勝 {record.lose} 敗{record.streak >= 2 ? ` ・ ${record.streak} 連勝中` : ''}
+              </small>
+            ) : null}
           </span>
         </div>
         <div className="ts-arena" aria-label={`トロフィー ${trophies}、${ARENAS[ai]!.name}`}>
@@ -453,16 +455,18 @@ export function Home({ deck, onStart, onDeck }: { deck: CardId[]; onStart: (leve
             <img src={ICON_URL.mission} alt="" draggable={false} />
             ミッション {dailyDone}/{daily.missions.length}
           </button>
-          <button
-            className="ts-daily"
-            onClick={() => {
-              playUiTap();
-              setStatsOpen(true);
-            }}
-          >
-            <img src={ICON_URL.stats} alt="" draggable={false} />
-            戦績
-          </button>
+          {record.win + record.lose > 0 ? (
+            <button
+              className="ts-daily"
+              onClick={() => {
+                playUiTap();
+                setStatsOpen(true);
+              }}
+            >
+              <img src={ICON_URL.stats} alt="" draggable={false} />
+              戦績
+            </button>
+          ) : null}
           <button
             className={`ts-daily ts-chal${chalDone ? ' is-done' : ''}`}
             onClick={() => {
