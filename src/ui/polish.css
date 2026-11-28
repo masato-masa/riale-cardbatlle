@@ -3418,12 +3418,13 @@ img.result-star.is-lit {
 .settings-dev {
   justify-self: center;
   margin-top: 2px;
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 4px 16px;
   border: 0;
   background: none;
-  color: rgb(233 225 255 / 0.45);
+  color: rgb(233 225 255 / 0.55);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: underline;
 }
 
@@ -3431,7 +3432,7 @@ img.result-star.is-lit {
 .name-input {
   width: 9.5em;
   min-width: 0;
-  height: 34px;
+  height: 44px;
   padding: 0 10px;
   border: 2px solid var(--gold-2, #f2c14e);
   border-radius: 10px;
