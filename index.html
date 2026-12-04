@@ -10,7 +10,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="カードバトル" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <style data-no-zoom>html{touch-action:pan-x pan-y}</style>
+    <script data-no-zoom>
+      ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+      document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+    </script>
     <title>リアルカードバトル</title>
     <script type="module" crossorigin src="/riale-cardbatlle/assets/index-D40LzSyo.js"></script>
     <link rel="stylesheet" crossorigin href="/riale-cardbatlle/assets/index-Z8KlQ91k.css">
